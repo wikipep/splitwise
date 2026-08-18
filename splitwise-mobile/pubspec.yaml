@@ -1,0 +1,31 @@
+name: splitwise_mobile
+description: App multipiattaforma per la gestione di spese condivise.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Stato: Riverpod senza generazione di codice, cosi' il progetto si compila subito
+  # dopo "flutter pub get", senza un passaggio di build_runner.
+  flutter_riverpod: ^2.5.1
+
+  dio: ^5.7.0                 # HTTP con interceptor per auth, retry e idempotenza
+  go_router: ^14.2.7          # navigazione dichiarativa e deep link da notifica
+  flutter_secure_storage: ^9.2.2  # refresh token in Keychain / Keystore
+  intl: ^0.19.0               # formattazione di importi e date per locale
+  uuid: ^4.5.1                # chiavi di idempotenza generate sul dispositivo
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

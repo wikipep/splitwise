@@ -200,8 +200,11 @@ Produce l'elenco dei campi cambiati fra due versioni di una spesa, per edit hist
 
 ## 2.5 Eventi di dominio
 
-Emessi dagli aggregati, pubblicati via porta `DomainEventPublisher` (implementata con
-**outbox transazionale** → nessun evento perso, nessun evento senza commit).
+Costruiti dal caso d'uso a partire dall'aggregato appena salvato e pubblicati via porta
+`DomainEventPublisher` (implementata con **outbox transazionale** → nessun evento perso, nessun
+evento senza commit). La costruzione nel caso d'uso anziché nell'aggregato è una conseguenza
+dell'avere aggregati immutabili: un aggregato che accumula eventi in una lista interna dovrebbe
+essere mutabile, e si perderebbe la garanzia più utile del modello.
 
 `ExpenseCreated`, `ExpenseUpdated`, `ExpenseDeleted`, `ExpenseRestored`,
 `SettlementRecorded`, `SettlementDeleted`,

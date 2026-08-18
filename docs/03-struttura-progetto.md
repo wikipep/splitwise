@@ -135,9 +135,10 @@ splitwise-backend/
 │   │       └── outbox/OutboxPublisher.java
 │   │       └── src/main/resources/db/migration/V1__baseline.sql ... (Flyway)
 │   │
+│   ├── adapter-security/         # hashing password (BCrypt) + emissione/verifica JWT
 │   ├── adapter-notification/     # FCM/APNs + email
-│   ├── adapter-exchange-rate/    # client HTTP tassi di cambio + cache
-│   └── adapter-storage/          # S3/MinIO per allegati (P1)
+│   ├── adapter-exchange-rate/    # client HTTP tassi di cambio + cache          [P1]
+│   └── adapter-storage/          # S3/MinIO per allegati                        [P1]
 │
 └── bootstrap/
     └── src/main/java/com/splitwise/
@@ -157,7 +158,7 @@ splitwise-backend/
 2. **Tre famiglie di DTO distinte**: request/response HTTP (adapter-rest), command/view
    (application), aggregati (domain). Il mapping è esplicito. Nessun aggregato serializzato in HTTP.
 3. **La transazione vive nel use case**, mai nel controller e mai nel repository.
-4. **Test**: `domain` → unit test puri e property-based (jqwik) sull'aritmetica delle quote;
+4. **Test**: `domain` → unit test puri e test property-style a seed fisso sull'aritmetica delle quote;
    `application` → unit test con porte mockate; `adapter-persistence` → Testcontainers su PostgreSQL
    reale; `bootstrap` → test end-to-end via `MockMvc`/`RestAssured` + Testcontainers.
 
@@ -189,7 +190,7 @@ dominio (form finanziari, liste dense, offline, due piattaforme identiche) → *
 | State management | **Riverpod 2** (code-gen) | testabile, senza `BuildContext`, ottimo per stato asincrono |
 | Modelli/immutabilità | **freezed** + **json_serializable** | union type per gli stati, `copyWith` gratuito |
 | HTTP | **dio** + interceptor (auth, retry, `Idempotency-Key`) | |
-| Client API | **openapi-generator** dallo spec del backend | contratto unico, zero drift |
+| Client API | **openapi-generator** dallo spec del backend | contratto unico, zero drift. *In MVP i modelli sono scritti a mano: il progetto resta compilabile senza un passaggio di code generation. La sostituzione col client generato è il primo intervento previsto una volta congelato lo spec.* |
 | DB locale | **drift** (SQLite) | cache offline + coda mutazioni |
 | Navigazione | **go_router** | deep link per inviti e notifiche |
 | Auth storage | **flutter_secure_storage** | refresh token in Keychain/Keystore |
