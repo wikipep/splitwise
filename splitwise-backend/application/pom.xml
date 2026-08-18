@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.splitwise</groupId>
+    <artifactId>splitwise-backend</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>application</artifactId>
+  <name>application</name>
+  <description>
+    Casi d'uso e porte. Dipende solo dal dominio: nessun framework, nessuna tecnologia.
+    I servizi sono POJO istanziabili con "new" - il wiring Spring vive nel modulo bootstrap.
+  </description>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.splitwise</groupId>
+      <artifactId>domain</artifactId>
+    </dependency>
+  </dependencies>
+</project>

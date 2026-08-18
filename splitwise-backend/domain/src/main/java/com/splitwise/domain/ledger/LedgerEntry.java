@@ -16,6 +16,9 @@ import java.util.Set;
  */
 public interface LedgerEntry {
 
+    /** Gruppo di appartenenza; vuoto per i movimenti diretti fra due amici. */
+    java.util.Optional<com.splitwise.domain.group.GroupId> groupId();
+
     CurrencyCode currency();
 
     boolean deleted();
