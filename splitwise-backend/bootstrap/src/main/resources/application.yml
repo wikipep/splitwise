@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: splitwise-api
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/splitwise}
+    username: ${SPRING_DATASOURCE_USERNAME:splitwise}
+    password: ${SPRING_DATASOURCE_PASSWORD:splitwise}
+    hikari:
+      maximum-pool-size: 10
+      pool-name: splitwise-pool
+
+  jpa:
+    # Lo schema lo gestisce Flyway: Hibernate si limita a verificare che coincida.
+    hibernate:
+      ddl-auto: validate
+    # Nessuna sessione aperta durante la resa della risposta: le transazioni sono esplicite,
+    # decise dai casi d'uso, e non devono estendersi alla serializzazione JSON.
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+  error:
+    include-message: never
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+splitwise:
+  jwt:
+    # In produzione va sempre passato dall'ambiente: il valore di default serve solo allo sviluppo.
+    secret: ${SPLITWISE_JWT_SECRET:sviluppo-locale-segreto-di-almeno-32-byte!!}
+    access-ttl: PT15M
+    refresh-ttl: P30D
+    issuer: splitwise
+  security:
+    bcrypt-strength: 10
+  outbox:
+    dispatch-interval-ms: 2000
+
+logging:
+  level:
+    com.splitwise: INFO

@@ -55,6 +55,16 @@
       <artifactId>spring-security-test</artifactId>
       <scope>test</scope>
     </dependency>
+    <!--
+      H2 serve al test end-to-end che gira ovunque, anche senza Docker: verifica wiring,
+      HTTP, sicurezza e idempotenza. La correttezza delle migrazioni PostgreSQL resta
+      verificata dal test Testcontainers, che in CI ha un daemon a disposizione.
+    -->
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <scope>test</scope>
+    </dependency>
     <dependency>
       <groupId>org.testcontainers</groupId>
       <artifactId>postgresql</artifactId>

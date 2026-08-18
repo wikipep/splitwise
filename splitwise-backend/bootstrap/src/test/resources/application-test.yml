@@ -1,0 +1,28 @@
+# Profilo del test end-to-end senza Docker.
+# NON_KEYWORDS=GROUPS perche' in H2 "groups" e' parola riservata (clausola delle window function),
+# mentre in PostgreSQL e' un nome di tabella legittimo.
+spring:
+  datasource:
+    url: jdbc:h2:mem:splitwise;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;NON_KEYWORDS=GROUPS,VALUE,KEY
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  flyway:
+    enabled: false
+
+splitwise:
+  jwt:
+    secret: segreto-di-test-lungo-almeno-trentadue-byte
+    access-ttl: PT15M
+    refresh-ttl: P1D
+  outbox:
+    dispatch-interval-ms: 60000
+
+logging:
+  level:
+    com.splitwise: WARN
+    org.hibernate: WARN
